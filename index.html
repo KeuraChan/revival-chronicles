@@ -4,16 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Revival Chronicles - Hub de Aedrim</title>
-    <meta name="description" content="Servidor de RPG de mesa no Discord, com histórias no mundo de Aedrim. Calendário, criador de personagens, personagens e quadros de missões num só lugar.">
+    <title>Revival Chronicles - Aplicativos de Aedrim</title>
+    <meta name="description" content="Os aplicativos do RPG de Aedrim num só lugar: calendário, criador de personagens, missões oficiais e missões de tempo livre.">
     <meta name="theme-color" content="#a80f18">
 
     <!-- Prévia que aparece quando o link é colado no Discord, WhatsApp etc. -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:url" content="https://keurachan.github.io/revival-chronicles/">
-    <meta property="og:title" content="Revival Chronicles - Hub de Aedrim">
-    <meta property="og:description" content="Servidor de RPG de mesa no Discord, com histórias no mundo de Aedrim. Todos os sites da campanha num só lugar.">
+    <meta property="og:title" content="Revival Chronicles - Aplicativos de Aedrim">
+    <meta property="og:description" content="Calendário, criador de personagens, missões oficiais e missões de tempo livre.">
     <meta property="og:image" content="https://keurachan.github.io/revival-chronicles/public/img/previa-link.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -28,125 +28,91 @@
 
 <body>
     <header class="topo">
-        <a class="marca" href="#inicio"><img src="public/img/simbolo.webp" alt="" width="40" height="40">Revival Chronicles</a>
-        <nav aria-label="Seções da página">
-            <a href="#aplicativos">Aplicativos</a>
-            <a href="#servidor">O servidor</a>
-            <a href="#aedrim">Aedrim</a>
-            <a href="#aventure-se">Se aventure</a>
-        </nav>
+        <img src="public/img/simbolo.webp" alt="" width="64" height="64">
+        <div>
+            <h1>Revival Chronicles</h1>
+            <p>Aplicativos de Aedrim</p>
+        </div>
+        <a class="botao vazado convite-discord" href="https://discord.com/widget?id=577205113966428161&amp;theme=dark" target="_blank" rel="noopener">Entrar no Discord</a>
     </header>
 
     <main>
-        <section class="abertura" id="inicio">
-            <div class="texto">
-                <h1>Revival Chronicles</h1>
-                <p class="lema">A aventura... está só começando</p>
-                <p>Servidor de RPG de mesa no Discord, com histórias no mundo de Aedrim. Aqui ficam todos os sites que acompanham a campanha.</p>
-                <div class="acoes">
-                    <a class="botao" href="#aplicativos">Ver os aplicativos</a>
-                    <a class="botao vazado convite-discord" href="https://discord.com/widget?id=577205113966428161&amp;theme=dark" target="_blank" rel="noopener">Entrar no Discord</a>
-                </div>
+        <!-- PORTAS: a entrada de cada aplicativo, na primeira tela -->
+        <nav class="portas" aria-label="Aplicativos de Aedrim">
+            <a class="porta calendario" href="https://keurachan.github.io/calendario-aedrim/">
+                <span class="arte"><img src="public/img/porta-calendario.webp" alt=""><img class="brasao" src="public/img/brasao-calendario.svg" alt=""></span>
+                <span class="placa"><strong>Calendário</strong><span>A história do mundo, dia a dia</span><span class="ir">Abrir</span></span>
+            </a>
+            <a class="porta criador" href="https://keurachan.github.io/criador-personagens-aedrim/">
+                <span class="arte"><img class="brasao" src="public/img/brasao-criador.svg" alt=""></span>
+                <span class="placa"><strong>Criador de personagens</strong><span>Da raça à ficha pronta</span><span class="ir">Abrir</span></span>
+            </a>
+            <a class="porta missoes" href="https://keurachan.github.io/quadro-missoes-aedrim/">
+                <span class="arte"><img src="public/img/porta-missoes.webp" alt=""></span>
+                <span class="placa"><strong>Missões oficiais</strong><span>O quadro da campanha</span><span class="ir">Abrir</span></span>
+            </a>
+            <a class="porta tempo-livre" href="https://keurachan.github.io/quadroMissoesRevival/">
+                <span class="arte"><img src="public/img/porta-tempo-livre.webp" alt=""></span>
+                <span class="placa"><strong>Missões de tempo livre</strong><span>Nove contratos novos por dia</span><span class="ir">Abrir</span></span>
+            </a>
+            <!-- PERSONAGENS: quando o site estiver pronto, troque o <div class="porta em-breve"> por
+                 <a class="porta" href="https://keurachan.github.io/personagens-aedrim/">, o </div> do fim por </a>
+                 e o texto "Em breve" por uma frase e um <span class="ir">Abrir</span>, como nas outras portas. -->
+            <div class="porta em-breve">
+                <span class="arte"><img src="public/img/porta-personagens.webp" alt=""></span>
+                <span class="placa"><strong>Personagens</strong><span>Em breve</span></span>
             </div>
+        </nav>
+
+        <!-- VITRINES: o que cada aplicativo faz, com uma tela real dele (public/img/tela-*.webp) -->
+        <section class="vitrine osso">
+            <div class="texto">
+                <h2>Calendário de Aedrim</h2>
+                <p>Feriados, marcos históricos e os acontecimentos da campanha, cada um no seu dia. Clique na data para ler tudo o que houve nela.</p>
+                <ul>
+                    <li>Quatro estações, 365 dias e a fase da lua de cada um</li>
+                    <li>Linha do tempo com os eventos que definiram o mundo</li>
+                    <li>Busca por qualquer evento, de qualquer ano</li>
+                </ul>
+                <a class="botao" href="https://keurachan.github.io/calendario-aedrim/">Abrir o calendário</a>
+            </div>
+            <a class="tela" href="https://keurachan.github.io/calendario-aedrim/" tabindex="-1" aria-hidden="true"><img src="public/img/tela-calendario.webp" alt="" width="1700" height="1062" loading="lazy"></a>
         </section>
 
-        <!-- APLICATIVOS
-             Para acrescentar um site, copie um bloco <a class="app"> inteiro e troque
-             o endereço (href), a imagem (em public/img/) e os três textos.
-             O primeiro cartão é o largo; os outros se arrumam sozinhos. -->
-        <section class="faixa aplicativos" id="aplicativos">
-            <h2>Aplicativos de Aedrim</h2>
-            <div class="apps">
-                <a class="app" href="https://keurachan.github.io/calendario-aedrim/">
-                    <img src="public/img/app-calendario.webp" alt="" loading="lazy">
-                    <div class="legenda">
-                        <h3>Calendário</h3>
-                        <p>Feriados, marcos históricos e acontecimentos da campanha, dia a dia, com as fases da lua e uma linha do tempo.</p>
-                        <span class="ir">Abrir o calendário</span>
-                    </div>
-                </a>
-                <a class="app" href="https://keurachan.github.io/criador-personagens-aedrim/">
-                    <div class="arte-criador"><img src="public/img/simbolo.webp" alt="" loading="lazy"></div>
-                    <div class="legenda">
-                        <h3>Criador de personagens</h3>
-                        <p>Raça, classe, atributos e equipamento, passo a passo, até a ficha pronta em PDF ou para o Firecast.</p>
-                        <span class="ir">Criar um personagem</span>
-                    </div>
-                </a>
-                <a class="app" href="https://keurachan.github.io/personagens-aedrim/">
-                    <img src="public/img/app-personagens.webp" alt="" loading="lazy">
-                    <div class="legenda">
-                        <h3>Personagens</h3>
-                        <p>Quem é quem em Aedrim: retratos e histórias, com busca e filtros.</p>
-                        <span class="ir">Ver os personagens</span>
-                    </div>
-                </a>
-                <a class="app" href="https://keurachan.github.io/quadro-missoes-aedrim/">
-                    <img src="public/img/app-missoes.webp" alt="" loading="lazy">
-                    <div class="legenda">
-                        <h3>Missões oficiais</h3>
-                        <p>Os contratos, caçadas, procurados e fragmentos da campanha.</p>
-                        <span class="ir">Ler o quadro</span>
-                    </div>
-                </a>
-                <a class="app" href="https://keurachan.github.io/quadroMissoesRevival/">
-                    <img src="public/img/app-taverna.webp" alt="" loading="lazy">
-                    <div class="legenda">
-                        <h3>Quadro da taverna</h3>
-                        <p>Nove missões novas por dia, iguais para todos, para resolver fora do jogo.</p>
-                        <span class="ir">Adentrar a taverna</span>
-                    </div>
-                </a>
+        <section class="vitrine inversa sangue">
+            <div class="texto">
+                <h2>Criador de personagens</h2>
+                <p>Raças do mundo, classes retrabalhadas e compra de pontos, um passo de cada vez. No fim, você recebe uma ficha editável.</p>
+                <ul>
+                    <li>Regras do D&amp;D 5e (2014) com as mudanças de Aedrim</li>
+                    <li>Catálogo de itens e lista de magias sempre à mão</li>
+                    <li>Ficha em PDF ou para usar no Firecast</li>
+                </ul>
+                <a class="botao claro" href="https://keurachan.github.io/criador-personagens-aedrim/">Criar um personagem</a>
             </div>
+            <a class="tela" href="https://keurachan.github.io/criador-personagens-aedrim/" tabindex="-1" aria-hidden="true"><img src="public/img/tela-criador.webp" alt="" width="1700" height="1062" loading="lazy"></a>
         </section>
+
+        <div class="quadros">
+            <section>
+                <a class="tela" href="https://keurachan.github.io/quadro-missoes-aedrim/" tabindex="-1" aria-hidden="true"><img src="public/img/tela-missoes.webp" alt="" width="1600" height="942" loading="lazy"></a>
+                <h2>Missões oficiais</h2>
+                <p>O quadro da campanha. Contratos, caçadas, procurados e fragmentos ficam pregados na madeira, com a recompensa e com quem falar.</p>
+                <a class="botao" href="https://keurachan.github.io/quadro-missoes-aedrim/">Ver as missões oficiais</a>
+            </section>
+            <section>
+                <a class="tela" href="https://keurachan.github.io/quadroMissoesRevival/" tabindex="-1" aria-hidden="true"><img src="public/img/tela-tempo-livre.webp" alt="" width="1600" height="942" loading="lazy"></a>
+                <h2>Missões de tempo livre</h2>
+                <p>Resgate, caça e coleta. São nove contratos novos por dia, iguais para todos, cada um com os testes para resolver fora do jogo.</p>
+                <a class="botao" href="https://keurachan.github.io/quadroMissoesRevival/">Ver os contratos de hoje</a>
+            </section>
+        </div>
 
         <!-- PENDENTE: descrição do servidor escrita por Keura, horários e formato das mesas, vagas e regras de entrada -->
         <section class="servidor" id="servidor">
-            <img src="public/img/revival-chronicles.jpg" alt="Figura encapuzada com o símbolo e o nome Revival Chronicles" width="736" height="920" loading="lazy">
             <div class="texto">
-                <h2>O servidor</h2>
-                <p>Revival Chronicles é um servidor de RPG de mesa no Discord. As histórias se passam em Aedrim, um mundo próprio, com seus povos, seus deuses e milênios de passado.</p>
-                <dl>
-                    <div>
-                        <dt>Regras</dt>
-                        <dd>D&amp;D 5e (2014), com raças, classes e magias adaptadas para Aedrim.</dd>
-                    </div>
-                    <div>
-                        <dt>Fichas</dt>
-                        <dd>O criador de personagens gera a ficha em PDF ou no formato do Firecast.</dd>
-                    </div>
-                    <div>
-                        <dt>A Guilda</dt>
-                        <dd>Dentro do jogo, Revival Chronicles é a Guilda da cidade de Taverna do Dragão Dormente, liderada por Amargo desde 4400.</dd>
-                    </div>
-                </dl>
-            </div>
-        </section>
-
-        <!-- Datas tiradas dos eventos definidores do calendário (data/eventos-fixos.js).
-             Quando a campanha avançar, atualize o título e o último item. -->
-        <section class="faixa mundo" id="aedrim">
-            <div>
-                <h2>Aedrim no verão de 4900</h2>
-                <p>É neste ponto da história que a campanha está. Estes são alguns dos marcos que levaram até aqui.</p>
-                <a class="botao" href="https://keurachan.github.io/calendario-aedrim/">Ver tudo no calendário</a>
-            </div>
-            <ol>
-                <li><b>Ano 0</b><span>Criação de Arhön</span></li>
-                <li><b>1358</b><span>Começo da Segunda Era</span></li>
-                <li><b>2791</b><span>Morte do Dragão das Terras Áridas e levante do Forte do Dragão Dormente</span></li>
-                <li><b>2794</b><span>Rotas navais de comércio e início da Terceira Era</span></li>
-                <li><b>4020</b><span>Uma cidade surge do Forte do Dragão Dormente</span></li>
-                <li><b>4895</b><span>Fim da guerra contra a Companhia Negra</span></li>
-                <li class="agora"><b>4900</b><span>A cidade de Queldor desaparece e deixa uma gigantesca cratera em seu lugar</span></li>
-            </ol>
-        </section>
-
-        <section class="faixa convite" id="aventure-se">
-            <div>
-                <h2>Se aventure conosco</h2>
-                <p>O nosso ponto de encontro é o Discord. Entre, diga oi e veja quem está por lá agora.</p>
-                <p>Quer adiantar? Já dá para montar a ficha no <a href="https://keurachan.github.io/criador-personagens-aedrim/">criador de personagens</a> e espiar os contratos do dia no <a href="https://keurachan.github.io/quadroMissoesRevival/">quadro da taverna</a>.</p>
+                <h2>A aventura... está só começando</h2>
+                <p>Revival Chronicles é um servidor de RPG de mesa no Discord, com histórias no mundo de Aedrim. Entre, diga oi e veja quem está por lá agora.</p>
                 <a class="botao convite-discord" href="https://discord.com/widget?id=577205113966428161&amp;theme=dark" target="_blank" rel="noopener">Entrar no Discord</a>
             </div>
             <!-- Painel do Discord com quem está online. O texto fica por baixo e só aparece se o painel não carregar. -->
@@ -159,7 +125,13 @@
     </main>
 
     <footer>
-        <img src="public/img/simbolo.webp" alt="" width="36" height="36" loading="lazy">
+        <img src="public/img/simbolo.webp" alt="" width="40" height="40" loading="lazy">
+        <nav aria-label="Aplicativos, no rodapé">
+            <a href="https://keurachan.github.io/calendario-aedrim/">Calendário</a>
+            <a href="https://keurachan.github.io/criador-personagens-aedrim/">Criador de personagens</a>
+            <a href="https://keurachan.github.io/quadro-missoes-aedrim/">Missões oficiais</a>
+            <a href="https://keurachan.github.io/quadroMissoesRevival/">Missões de tempo livre</a>
+        </nav>
         <p>© Revival Chronicles. Todos os direitos reservados.</p>
     </footer>
 
