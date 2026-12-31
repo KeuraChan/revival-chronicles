@@ -1,381 +1,167 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Revival Chronicles - Hub de Aedrim</title>
+    <meta name="description" content="Servidor de RPG de mesa no Discord, com histórias no mundo de Aedrim. Calendário, criador de personagens, personagens e quadros de missões num só lugar.">
+    <meta name="theme-color" content="#a80f18">
 
-    <!-- STYLES BÁSICOS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
-        integrity="sha512-5JNxbQ+gK/LoFfOz+po5UKqkgwFe0Tz7vuGZ6edSfLcOsJXqDStcmaWTdYEX5OV7SkaCv0+4g8pgQ0/6HsR7uQ=="
-        crossorigin="anonymous" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,700" />
-    <script src="https://code.jquery.com/jquery-3.6.4.min.js"
-        integrity="sha512-GLfhTQ8iGtNn2iRMbpZb8vuIET6P/0nCQ4KgRbHo5P1UU5gDvKTSHhqWXC5wMXh7FXTxPNcAjZWui6DfZc/4Ww=="
-        crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
-        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
-        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
-        crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
-        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6pGWxz1lNHr3T+jUoBS/cGp+1V8/7aF94Pol"
-        crossorigin="anonymous"></script>
+    <!-- Prévia que aparece quando o link é colado no Discord, WhatsApp etc. -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://keurachan.github.io/revival-chronicles/">
+    <meta property="og:title" content="Revival Chronicles - Hub de Aedrim">
+    <meta property="og:description" content="Servidor de RPG de mesa no Discord, com histórias no mundo de Aedrim. Todos os sites da campanha num só lugar.">
+    <meta property="og:image" content="https://keurachan.github.io/revival-chronicles/public/img/previa-link.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Inclua o link para o estilo do Slick Carousel -->
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
-
-    <!-- STYLES CUSTOM -->
-
+    <link rel="icon" type="image/png" href="public/img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap">
     <link rel="stylesheet" href="public/css/style.css">
-    <link rel="stylesheet" href="public/css/slides.css">
-
-    <title>Chronicle Revival - Home</title>
-
 </head>
 
 <body>
-    <!-- Header -->
-    <header class="main-header">
-        <h1 class="site-title">Revival Chronicles</h1>
-        <p class="site-description">A aventura... está só começando</p>
+    <header class="topo">
+        <a class="marca" href="#inicio"><img src="public/img/simbolo.webp" alt="" width="40" height="40">Revival Chronicles</a>
+        <nav aria-label="Seções da página">
+            <a href="#aplicativos">Aplicativos</a>
+            <a href="#servidor">O servidor</a>
+            <a href="#aedrim">Aedrim</a>
+            <a href="#aventure-se">Se aventure</a>
+        </nav>
     </header>
 
-    <!-- Navigation -->
-    <nav class="main-nav">
-        <a href="#about-us" class="nav-link" id="link-about-us" data-original-text="Sobre Nós">Sobre Nós</a>
-        <a href="#aedrim" class="nav-link" id="link-aedrim" data-original-text="Aedrim">Aedrim</a>
-        <a href="#contact" class="nav-link" id="link-contact" data-original-text="Se Aventure">Se Aventure</a>
-        <a href="#" class="nav-link" id="link-update" data-original-text="Atualizações">Atualizações</a>
-
-        <script>
-            document.addEventListener('DOMContentLoaded', (event) => {
-                const links = document.querySelectorAll('.main-nav .nav-link');
-
-                function substituirTextoPorSimbolos() {
-                    links.forEach(link => {
-                        link.dataset.originalText = link.textContent;
-                        switch (link.id) {
-                            case 'link-about-us':
-                                link.textContent = '1';
-                                break;
-                            case 'link-aedrim':
-                                link.textContent = '2';
-                                break;
-                            case 'link-contact':
-                                link.textContent = '3';
-                                break;
-                            case 'link-update':
-                                link.textContent = '4';
-                                break;
-                        }
-                    });
-                }
-
-                function restaurarTextosOriginais() {
-                    links.forEach(link => {
-                        switch (link.id) {
-                            case 'link-about-us':
-                                link.textContent = 'Sobre Nós';
-                                break;
-                            case 'link-aedrim':
-                                link.textContent = 'Aedrim';
-                                break;
-                            case 'link-contact':
-                                link.textContent = 'Se Aventure';
-                                break;
-                            case 'link-update':
-                                link.textContent = 'Atualizações';
-                                break;
-                        }
-                    });
-                }
-
-                function verificarTamanhoDaTela() {
-                    if (window.innerWidth < 600) {
-                        substituirTextoPorSimbolos();
-                    } else {
-                        restaurarTextosOriginais();
-                    }
-                }
-
-                // Chamar a função no evento 'resize'
-                window.addEventListener('resize', verificarTamanhoDaTela);
-
-                // Chamar a função assim que a página carregar
-                verificarTamanhoDaTela();
-            });
-        </script>
-    </nav>
-
     <main>
-        <h2 class="title">Sobre Nós</h2>
-        <section class="about-us" id="#about-us">
-            <div class="information">
-                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Sed distinctio itaque similique odit
-                    asperiores laborum quisquam fuga quidem reprehenderit optio mollitia alias quibusdam, omnis ratione
-                    voluptas. Repudiandae culpa inventore exercitationem perferendis? Distinctio minima obcaecati,
-                    inventore numquam modi animi? Dolor iusto veniam esse, possimus ducimus vitae illum praesentium
-                    voluptatum repudiandae deserunt tenetur in sapiente iste nostrum necessitatibus quia ipsam rerum
-                    ipsum libero at totam cumque facere quae reprehenderit. Fugiat impedit consectetur fuga expedita,
-                    distinctio temporibus molestias. Hic minus, necessitatibus architecto excepturi quis, molestiae quo
-                    laborum placeat tempora, quae molestias similique neque voluptates animi aliquid nobis repellendus
-                    culpa sunt itaque reprehenderit cumque dolor? Nihil dolor soluta quaerat, deleniti delectus veniam
-                    quod inventore hic fugit ut voluptate! Harum, quibusdam rem tempora, voluptas omnis aspernatur quos
-                    dolores ipsam in suscipit vitae odit dolorum, natus itaque commodi corrupti maxime? Enim veniam
-                    officia debitis a velit veritatis cum, voluptatum id culpa ullam praesentium fuga odit aliquam non
-                    dolore nam eos quos sit ad, molestias iure. Nam facere iusto modi, tenetur mollitia optio quis
-                    corrupti, ipsum at, explicabo neque voluptates. Ad ex aliquam rem ab mollitia iusto aliquid soluta
-                    modi exercitationem at tenetur autem assumenda optio laboriosam, nulla animi error architecto quasi
-                    quam quia. Temporibus similique perspiciatis aut provident. Similique fugiat quos tempora debitis
-                    minima doloribus, mollitia necessitatibus eveniet rem? Mollitia tenetur modi ab in eum quasi non
-                    recusandae assumenda tempore cupiditate. Placeat inventore mollitia sit, provident quos excepturi
-                    dolorum ipsum molestiae obcaecati ea, accusantium repellendus. Corrupti illo repellat maiores iusto
-                    sed ut facilis totam quia recusandae alias. Nobis, quae harum voluptas tempore dicta nam nemo fugiat
-                    eaque quisquam quasi ab sed praesentium cupiditate, eum quia culpa ratione natus ad ipsam sapiente,
-                    consectetur nisi repellat! Quibusdam quod laborum saepe ipsa, quaerat numquam adipisci, provident
-                    debitis nesciunt expedita sint vero at quis, voluptatem molestias aspernatur animi libero et!</p>
-            </div>
-
-            <img src="public/img/wallpaper-symbol.png" alt="">
-        </section>
-
-        <hr>
-        <section class="aedrim" id="aedrim">
-
-            <!-- Carrossel -->
-            <div class="title-principal">
-                <h2 class="title">Aedrim</h2>
-            </div>
-            <div class="slick-carousel">
-                <div class="item-carousel item-carousel1">
-                    <div class="carousel-overlay">
-                        <h3>Título do Slide 1</h3>
-                        <div class="conteudo-carousel">
-                            <p>Descrição curta do slide 1. Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                                Porro
-                                iure adipisci labore consequatur ea quo natus vitae? Fugit voluptatibus quas laudantium
-                                commodi nulla tempore exercitationem laboriosam, reprehenderit sapiente alias. Velit!
-                            </p>
-                            <div class="btn-carousel">
-                                <a href="#" class="btn-leia-mais">Leia mais</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="item-carousel item-carousel2">
-                    <div class="carousel-overlay">
-                        <h3>Título do Slide 2</h3>
-                        <div class="conteudo-carousel">
-                            <p>Descrição curta do slide 2.</p>
-                            <div class="btn-carousel">
-                                <a href="#" class="btn-leia-mais">Leia mais</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="item-carousel item-carousel3">
-                    <div class="carousel-overlay">
-                        <h3>Título do Slide 3</h3>
-                        <div class="conteudo-carousel">
-                            <p>Descrição curta do slide 3.</p>
-                            <div class="btn-carousel">
-                                <a href="#" class="btn-leia-mais">Leia mais</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Adicione mais slides conforme necessário -->
-        </section>
-
-
-        <section class="contact" id="contact">
-            <div class="container">
-                <h2 class="title">SE AVENTURE CONOSCO</h2>
-
-                <div class="contact-form">
-                    <form action="#" method="post">
-                        <!-- Seus campos de formulário aqui -->
-                    </form>
-                </div>
-
-                <div class="contact-info">
-                    <div class="contact-emails">
-                        <div class="email-box">
-                            <h3>Email para Contato</h3>
-                            <p>bgdpontes@gmail.com</p>
-                        </div>
-                        <div class="email-box">
-                            <h3>Email Alternativo</h3>
-                            <p>thaymail@email.com</p>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Adicione a seção Discord -->
-                <div class="discord">
-                    <div class="invite">
-                        <h3 class="title-invite">
-                            Você está convidado ao servidor do discord
-                        </h3>
-                        <div class="corpo-invite">
-                            <div class="imagem-icon">
-                                <img src="public/img/revival_symbol.png" alt="">
-                            </div>
-                            <a class="link-invite" href="https://discord.gg/ZtvX8ANsS9" target="_blank">ENTRAR</a>
-                        </div>
-                        <div class="texto-invite">
-                            <h2 class="server-name">Revival Chronicles</h2>
-                            <p class="canal-server">#porto-de-chegada</p>
-                            <p class="desc-server">Lorem ipsum dolor sit amet consectetur adipisicing elit. Provident
-                                quisquam quia perspiciatis, fuga eligendi maxime, tenetur quasi fugiat blanditiis porro
-                                culpa iusto, minima doloremque repellat! Neque ipsa esse officiis velit!</p>
-                        </div>
-                    </div>
-                    <div class="center-line">
-                        <img src="public/img/morgana.png" alt="Imagem Central">
-                    </div>
-                    <div class="widget-dicord">
-                        <iframe src="https://discord.com/widget?id=577205113966428161&theme=dark"
-                            height="500" allowtransparency="true" frameborder="0"
-                            sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
-                    </div>
+        <section class="abertura" id="inicio">
+            <div class="texto">
+                <h1>Revival Chronicles</h1>
+                <p class="lema">A aventura... está só começando</p>
+                <p>Servidor de RPG de mesa no Discord, com histórias no mundo de Aedrim. Aqui ficam todos os sites que acompanham a campanha.</p>
+                <div class="acoes">
+                    <a class="botao" href="#aplicativos">Ver os aplicativos</a>
+                    <a class="botao vazado" href="https://discord.gg/ZtvX8ANsS9" target="_blank" rel="noopener">Entrar no Discord</a>
                 </div>
             </div>
         </section>
 
-        <section>
-
+        <!-- APLICATIVOS
+             Para acrescentar um site, copie um bloco <a class="app"> inteiro e troque
+             o endereço (href), a imagem (em public/img/) e os três textos.
+             O primeiro cartão é o largo; os outros se arrumam sozinhos. -->
+        <section class="faixa aplicativos" id="aplicativos">
+            <h2>Aplicativos de Aedrim</h2>
+            <div class="apps">
+                <a class="app" href="https://keurachan.github.io/calendario-aedrim/">
+                    <img src="public/img/app-calendario.webp" alt="" loading="lazy">
+                    <div class="legenda">
+                        <h3>Calendário</h3>
+                        <p>Feriados, marcos históricos e acontecimentos da campanha, dia a dia, com as fases da lua e uma linha do tempo.</p>
+                        <span class="ir">Abrir o calendário</span>
+                    </div>
+                </a>
+                <a class="app" href="https://keurachan.github.io/criador-personagens-aedrim/">
+                    <div class="arte-criador"><img src="public/img/simbolo.webp" alt="" loading="lazy"></div>
+                    <div class="legenda">
+                        <h3>Criador de personagens</h3>
+                        <p>Raça, classe, atributos e equipamento, passo a passo, até a ficha pronta em PDF ou para o Firecast.</p>
+                        <span class="ir">Criar um personagem</span>
+                    </div>
+                </a>
+                <a class="app" href="https://keurachan.github.io/personagens-aedrim/">
+                    <img src="public/img/app-personagens.webp" alt="" loading="lazy">
+                    <div class="legenda">
+                        <h3>Personagens</h3>
+                        <p>Quem é quem em Aedrim: retratos e histórias, com busca e filtros.</p>
+                        <span class="ir">Ver os personagens</span>
+                    </div>
+                </a>
+                <a class="app" href="https://keurachan.github.io/quadro-missoes-aedrim/">
+                    <img src="public/img/app-missoes.webp" alt="" loading="lazy">
+                    <div class="legenda">
+                        <h3>Missões oficiais</h3>
+                        <p>Os contratos, caçadas, procurados e fragmentos da campanha.</p>
+                        <span class="ir">Ler o quadro</span>
+                    </div>
+                </a>
+                <a class="app" href="https://keurachan.github.io/quadroMissoesRevival/">
+                    <img src="public/img/app-taverna.webp" alt="" loading="lazy">
+                    <div class="legenda">
+                        <h3>Quadro da taverna</h3>
+                        <p>Nove missões novas por dia, iguais para todos, para resolver fora do jogo.</p>
+                        <span class="ir">Adentrar a taverna</span>
+                    </div>
+                </a>
+            </div>
         </section>
 
+        <!-- PENDENTE: descrição do servidor escrita por Keura, horários e formato das mesas, vagas e regras de entrada -->
+        <section class="servidor" id="servidor">
+            <img src="public/img/revival-chronicles.jpg" alt="Figura encapuzada com o símbolo e o nome Revival Chronicles" width="736" height="920" loading="lazy">
+            <div class="texto">
+                <h2>O servidor</h2>
+                <p>Revival Chronicles é um servidor de RPG de mesa no Discord. As histórias se passam em Aedrim, um mundo próprio, com seus povos, seus deuses e milênios de passado.</p>
+                <dl>
+                    <div>
+                        <dt>Regras</dt>
+                        <dd>D&amp;D 5e (2014), com raças, classes e magias adaptadas para Aedrim.</dd>
+                    </div>
+                    <div>
+                        <dt>Fichas</dt>
+                        <dd>O criador de personagens gera a ficha em PDF ou no formato do Firecast.</dd>
+                    </div>
+                    <div>
+                        <dt>A Guilda</dt>
+                        <dd>Dentro do jogo, Revival Chronicles é a Guilda da cidade de Taverna do Dragão Dormente, liderada por Amargo desde 4400.</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- Datas tiradas dos eventos definidores do calendário (data/eventos-fixos.js).
+             Quando a campanha avançar, atualize o título e o último item. -->
+        <section class="faixa mundo" id="aedrim">
+            <div>
+                <h2>Aedrim no verão de 4900</h2>
+                <p>É neste ponto da história que a campanha está. Estes são alguns dos marcos que levaram até aqui.</p>
+                <a class="botao" href="https://keurachan.github.io/calendario-aedrim/">Ver tudo no calendário</a>
+            </div>
+            <ol>
+                <li><b>Ano 0</b><span>Criação de Arhön</span></li>
+                <li><b>1358</b><span>Começo da Segunda Era</span></li>
+                <li><b>2791</b><span>Morte do Dragão das Terras Áridas e levante do Forte do Dragão Dormente</span></li>
+                <li><b>2794</b><span>Rotas navais de comércio e início da Terceira Era</span></li>
+                <li><b>4020</b><span>Uma cidade surge do Forte do Dragão Dormente</span></li>
+                <li><b>4895</b><span>Fim da guerra contra a Companhia Negra</span></li>
+                <li class="agora"><b>4900</b><span>A cidade de Queldor desaparece e deixa uma gigantesca cratera em seu lugar</span></li>
+            </ol>
+        </section>
+
+        <section class="faixa convite" id="aventure-se">
+            <div>
+                <h2>Se aventure conosco</h2>
+                <p>O convite leva ao canal <b>#porto-de-chegada</b>, no nosso servidor do Discord.</p>
+                <p>Quer adiantar? Já dá para montar a ficha no <a href="https://keurachan.github.io/criador-personagens-aedrim/">criador de personagens</a> e espiar os contratos do dia no <a href="https://keurachan.github.io/quadroMissoesRevival/">quadro da taverna</a>.</p>
+                <a class="botao" href="https://discord.gg/ZtvX8ANsS9" target="_blank" rel="noopener">Entrar no Discord</a>
+            </div>
+            <!-- Painel do Discord com quem está online. O texto fica por baixo e só aparece se o painel não carregar. -->
+            <div class="painel">
+                <p>O painel do Discord não carregou aqui, mas o convite funciona pelo botão Entrar no Discord.</p>
+                <iframe src="https://discord.com/widget?id=577205113966428161&amp;theme=dark" title="Quem está no Discord agora" loading="lazy"
+                    sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+            </div>
+        </section>
     </main>
 
-    <!-- Footer -->
     <footer>
-        © 2025 Revival Chronicles. Todos os direitos reservados.
+        <img src="public/img/simbolo.webp" alt="" width="36" height="36" loading="lazy">
+        <p>© Revival Chronicles. Todos os direitos reservados.</p>
     </footer>
 </body>
-
-<!-- Inclua o script do jQuery -->
-<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-
-<!-- Inclua o script do Slick Carousel -->
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
-
-<!-- Adicione o seu script personalizado do carrossel -->
-<script src="caminho/para/seu/carrossel.js"></script>
-
-
-<script>
-
-    $(document).ready(function () {
-        $('.slick-carousel').slick({
-
-            speed: 600,
-            slidesToShow: 1,
-            slidesToScroll: 1,
-            autoplay: true,
-            autoplaySpeed: 3000,
-            fade: true,
-
-            prevArrow: '<button type="button" class="slick-prev"><</button>',
-            nextArrow: '<button type="button" class="slick-next">></button>'
-        });
-    });
-</script>
-
-
-<script>
-
-    // Selecione a barra de navegação
-    const navBar = document.querySelector('.main-nav');
-
-    // Obtenha a posição inicial da barra de navegação
-    const navBarTop = navBar.offsetTop;
-
-    // Adicione um ouvinte de evento de rolagem
-    window.addEventListener('scroll', () => {
-        // Verifique se a posição de rolagem é maior ou igual à posição inicial da barra de navegação
-        if (window.scrollY >= navBarTop) {
-            // Adicione a classe 'fixed' se estiver rolando para baixo
-            navBar.classList.add('fixed');
-        } else {
-            // Remova a classe 'fixed' se estiver rolando para cima
-            navBar.classList.remove('fixed');
-        }
-    });
-
-    // Função para rolar suavemente até a seção alvo
-    function scrollToSection(targetId) {
-        const targetSection = document.getElementById(targetId);
-        if (targetSection) {
-            const startPosition = window.scrollY;
-            const targetPosition = targetSection.offsetTop;
-            const distance = targetPosition - startPosition;
-            const duration = 800; // Tempo da animação em milissegundos
-            let start = null;
-
-            console.log(targetId, targetSection, startPosition, targetPosition, distance, duration); // Debugging
-
-            function step(timestamp) {
-                if (!start) start = timestamp;
-                const progress = timestamp - start;
-                window.scrollTo(0, easeInOutQuad(progress, startPosition, distance, duration));
-                if (progress < duration) {
-                    requestAnimationFrame(step);
-                }
-            }
-
-            // Função de interpolação (easing) para obter uma animação mais suave
-            function easeInOutQuad(t, b, c, d) {
-                t /= d / 2;
-                if (t < 1) return c / 2 * t * t + b;
-                t--;
-                return -c / 2 * (t * (t - 2) - 1) + b;
-            }
-
-            
-
-            requestAnimationFrame(step);
-        }
-    }
-
-    document.addEventListener('DOMContentLoaded', (event) => {
-        function scrollSuaveAoTopo() {
-            const scrollStep = -window.scrollY / (500 / 15); // Ajuste os valores conforme necessário
-            const scrollInterval = setInterval(() => {
-                if (window.scrollY !== 0) {
-                    window.scrollBy(0, scrollStep);
-                } else {
-                    clearInterval(scrollInterval);
-                }
-            }, 15);
-        }
-
-        function adicionarEventoClique(link, callback) {
-            link.addEventListener('click', (event) => {
-                event.preventDefault();
-                callback();
-            });
-        }
-
-        // Adiciona evento de clique ao link com ID "link-about-us"
-        const aboutUsLink = document.getElementById('link-about-us');
-        adicionarEventoClique(aboutUsLink, scrollSuaveAoTopo);
-    });
-    // Adicione um ouvinte de evento de clique para cada link da navegação
-    document.querySelectorAll('.main-nav .nav-link').forEach(link => {
-        link.addEventListener('click', function (event) {
-            event.preventDefault();
-            const targetId = this.getAttribute('href').substring(1); // Remove o caractere '#' do href
-            scrollToSection(targetId);
-        });
-    });
-
-
-</script>
-
 
 </html>
