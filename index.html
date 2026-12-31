@@ -45,7 +45,7 @@
                 <p>Servidor de RPG de mesa no Discord, com histórias no mundo de Aedrim. Aqui ficam todos os sites que acompanham a campanha.</p>
                 <div class="acoes">
                     <a class="botao" href="#aplicativos">Ver os aplicativos</a>
-                    <a class="botao vazado" href="https://discord.gg/ZtvX8ANsS9" target="_blank" rel="noopener">Entrar no Discord</a>
+                    <a class="botao vazado convite-discord" href="https://discord.com/widget?id=577205113966428161&amp;theme=dark" target="_blank" rel="noopener">Entrar no Discord</a>
                 </div>
             </div>
         </section>
@@ -145,13 +145,13 @@
         <section class="faixa convite" id="aventure-se">
             <div>
                 <h2>Se aventure conosco</h2>
-                <p>O convite leva ao canal <b>#porto-de-chegada</b>, no nosso servidor do Discord.</p>
+                <p>O nosso ponto de encontro é o Discord. Entre, diga oi e veja quem está por lá agora.</p>
                 <p>Quer adiantar? Já dá para montar a ficha no <a href="https://keurachan.github.io/criador-personagens-aedrim/">criador de personagens</a> e espiar os contratos do dia no <a href="https://keurachan.github.io/quadroMissoesRevival/">quadro da taverna</a>.</p>
-                <a class="botao" href="https://discord.gg/ZtvX8ANsS9" target="_blank" rel="noopener">Entrar no Discord</a>
+                <a class="botao convite-discord" href="https://discord.com/widget?id=577205113966428161&amp;theme=dark" target="_blank" rel="noopener">Entrar no Discord</a>
             </div>
             <!-- Painel do Discord com quem está online. O texto fica por baixo e só aparece se o painel não carregar. -->
             <div class="painel">
-                <p>O painel do Discord não carregou aqui, mas o convite funciona pelo botão Entrar no Discord.</p>
+                <p>O painel do Discord não carregou aqui. Tente pelo botão Entrar no Discord.</p>
                 <iframe src="https://discord.com/widget?id=577205113966428161&amp;theme=dark" title="Quem está no Discord agora" loading="lazy"
                     sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
             </div>
@@ -162,6 +162,19 @@
         <img src="public/img/simbolo.webp" alt="" width="36" height="36" loading="lazy">
         <p>© Revival Chronicles. Todos os direitos reservados.</p>
     </footer>
+
+    <script>
+        // Convites do Discord expiram. Por isso a página pergunta ao painel do servidor qual é o
+        // convite do momento e coloca nos botões "Entrar no Discord". Se a pergunta falhar,
+        // o botão abre o próprio painel, que também tem o convite.
+        fetch("https://discord.com/api/guilds/577205113966428161/widget.json")
+            .then(resposta => resposta.json())
+            .then(painel => {
+                if (!painel.instant_invite?.startsWith("https://discord.com/invite/")) return;
+                document.querySelectorAll(".convite-discord").forEach(botao => botao.href = painel.instant_invite);
+            })
+            .catch(() => {});
+    </script>
 </body>
 
 </html>
