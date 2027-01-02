@@ -12,7 +12,7 @@ Página inicial dos **aplicativos de Aedrim**, o mundo do servidor de RPG **Revi
 | Criador de personagens | https://keurachan.github.io/criador-personagens-aedrim/ |
 | Missões oficiais | https://keurachan.github.io/quadro-missoes-aedrim/ |
 | Missões de tempo livre | https://keurachan.github.io/quadroMissoesRevival/ |
-| Personagens | Em breve, sem link por enquanto |
+| Personagens e lugares | https://keurachan.github.io/personagens-aedrim/ |
 
 A página só aponta para eles. Cada aplicativo continua no próprio repositório, e mudar um não exige mexer aqui.
 
@@ -27,7 +27,6 @@ public/fonts/          Fontes do site (a página usa a FairyDust, no nome Reviva
 
 ## Como mudar
 
-- **Ligar o Personagens:** em `index.html`, siga o comentário `PERSONAGENS`. O endereço já está anotado lá.
 - **Acrescentar um aplicativo:** em `index.html`, copie um bloco `<a class="porta">` inteiro e troque o endereço, a imagem e os textos. A imagem fica em pé, com uns 800 × 1600 px. Para dar uma vitrine a ele, copie também uma `<section class="vitrine">`.
 - **Trocar a tela de um aplicativo:** substitua o `tela-*.webp` dele em `public/img/`, com uns 1700 px de largura.
 - **Convite do Discord:** os botões pegam sozinhos o convite atual do painel (widget) do servidor. O painel precisa continuar ligado nas configurações do servidor, e é lá que se escolhe o canal em que o convite cai.

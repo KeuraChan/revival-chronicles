@@ -50,13 +50,9 @@ p { max-width: 52ch; }
 .arte > img:not(.brasao) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .brasao { position: absolute; left: 50%; top: 42%; width: 46%; translate: -50% -50%; transition: scale .5s var(--suave); }
 .criador .arte { background: radial-gradient(circle at 50% 42%, #55202e, #141017 62%); }
-.placa { position: absolute; left: 0; bottom: 0; z-index: 1; display: flex; flex-direction: column; gap: 6px; width: 20.5vw; padding: 0 clamp(14px, 1.5vw, 28px) clamp(20px, 2vw, 32px); line-height: 1.35; text-wrap: balance; }
+.placa { position: absolute; left: 0; bottom: 0; z-index: 1; display: flex; flex-direction: column; gap: 6px; width: 19.8vw; padding: 0 clamp(14px, 1.5vw, 28px) clamp(20px, 2vw, 32px); line-height: 1.35; text-wrap: balance; }
 .placa strong { font: 700 clamp(20px, 1.85vw, 32px)/1.1 var(--titulo); }
 .ir { align-self: flex-start; margin-top: 8px; font-weight: 700; text-decoration: underline; text-decoration-color: var(--vermelho); text-decoration-thickness: 3px; text-underline-offset: 7px; }
-.em-breve { flex-grow: .78; }
-.em-breve .arte { filter: grayscale(1) brightness(.5); }
-.em-breve .placa { width: 16.5vw; color: #cfc4b8; }
-.em-breve strong { font-size: clamp(17px, 1.5vw, 26px); }
 a.porta:focus-visible { outline: none; }
 a.porta:focus-visible::before { content: ""; position: absolute; inset: 5px; z-index: 2; border: 3px solid var(--osso); } /* o contorno comum ficaria atrás da imagem */
 
@@ -74,12 +70,14 @@ a.porta:focus-visible::before { content: ""; position: absolute; inset: 5px; z-i
 .inversa .tela { order: -1; }
 .inversa .texto { padding-inline: clamp(24px, 4vw, 80px) var(--margem); }
 .osso { background: var(--osso); color: #1d0a0c; }
-.osso a:focus-visible { outline-color: var(--sangue); }
+.osso a:focus-visible, .prata a:focus-visible { outline-color: var(--sangue); }
 .sangue { background: var(--sangue); }
+.prata { background: #b8c0cc; color: #0f1115; }
 .vitrine ul { margin: 0 0 28px; padding: 0; list-style: none; }
 .vitrine li { position: relative; padding: 7px 0 7px 26px; line-height: 1.4; }
 .vitrine li::before { content: ""; position: absolute; left: 3px; top: 15px; width: 9px; height: 9px; background: var(--sangue); rotate: 45deg; }
 .sangue li::before { background: var(--osso); }
+.prata li::before { background: #0f1115; }
 .tela { display: block; overflow: hidden; }
 .tela img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .6s var(--suave); }
 .tela:hover img { scale: 1.02; }
@@ -101,7 +99,7 @@ footer { display: grid; justify-items: center; gap: 12px; padding: 28px 16px; ba
 footer img { filter: brightness(0) invert(1); }
 footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; }
 footer nav a { display: flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: 5px; }
-footer p { margin: 0; font-size: 16px; }
+footer p { max-width: none; margin: 0; font-size: 16px; text-wrap: balance; }
 
 /* ---- Tablet ---- */
 @media (max-width: 1100px) {
@@ -114,11 +112,12 @@ footer p { margin: 0; font-size: 16px; }
     .missoes .arte > img { object-position: center 13%; }
     .tempo-livre .arte > img { object-position: center 40%; }
     .brasao { width: 150px; top: 35%; }
-    .placa, .em-breve .placa { width: 100%; padding: 0 var(--margem) 24px; }
-    .placa strong, .em-breve strong { font-size: 24px; }
-    .em-breve { grid-column: 1 / -1; height: 150px; }
-    .em-breve .arte { inset: 0 0 0 auto; width: 50%; translate: none; -webkit-mask: linear-gradient(90deg, transparent, #000 40%); mask: linear-gradient(90deg, transparent, #000 40%); }
-    .em-breve .arte > img { object-position: center 28%; }
+    .placa { width: 100%; padding: 0 var(--margem) 24px; }
+    .placa strong { font-size: 24px; }
+    .personagens { grid-column: 1 / -1; height: 220px; } /* a quinta porta ocupa a linha inteira */
+    .personagens::after { display: none; }
+    .personagens .arte { inset: 0 0 0 auto; width: 50%; translate: none; -webkit-mask: linear-gradient(90deg, transparent, #000 40%); mask: linear-gradient(90deg, transparent, #000 40%); }
+    .personagens .arte > img { object-position: center 25%; }
     .vitrine, .inversa { grid-template-columns: minmax(0, 1fr); }
     .vitrine .tela, .inversa .tela { order: -1; aspect-ratio: 16 / 9; }
     .vitrine .texto, .inversa .texto { padding-inline: var(--margem); }
@@ -132,15 +131,15 @@ footer p { margin: 0; font-size: 16px; }
     .topo > img, .topo .botao { display: none; }
     .topo h1 { font-size: clamp(36px, 11.4vw, 64px); }
     .portas { grid-template-columns: minmax(0, 1fr); }
-    .porta { height: 152px; }
+    .porta, .personagens { height: 146px; }
     .porta::after { display: none; }
     .arte { inset: 0 0 0 auto; width: 50%; translate: none; -webkit-mask: linear-gradient(90deg, transparent, #000 40%); mask: linear-gradient(90deg, transparent, #000 40%); }
     .tempo-livre .arte > img { object-position: center 32%; }
+    .personagens .arte { width: 46%; }
     .brasao { top: 50%; width: 112px; }
-    .placa, .em-breve .placa { top: 0; justify-content: center; gap: 4px; width: 59%; padding: 0 0 0 16px; }
-    .placa strong, .em-breve strong { font-size: 21px; }
+    .placa { top: 0; justify-content: center; gap: 4px; width: 59%; padding: 0 0 0 16px; }
+    .placa strong { font-size: 21px; }
     .ir { margin-top: 2px; }
-    .em-breve { height: 112px; }
     .quadros, .servidor { grid-template-columns: minmax(0, 1fr); }
 }
 
