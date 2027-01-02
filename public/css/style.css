@@ -117,7 +117,8 @@ footer p { max-width: none; margin: 0; font-size: 16px; text-wrap: balance; }
     .personagens { grid-column: 1 / -1; height: 220px; } /* a quinta porta ocupa a linha inteira */
     .personagens::after { display: none; }
     .personagens .arte { inset: 0 0 0 auto; width: 50%; translate: none; -webkit-mask: linear-gradient(90deg, transparent, #000 40%); mask: linear-gradient(90deg, transparent, #000 40%); }
-    .personagens .arte > img { object-position: center 25%; }
+    .personagens .arte > img:not(.brasao) { object-position: center 3%; }
+    .personagens .brasao { top: 50%; }
     .vitrine, .inversa { grid-template-columns: minmax(0, 1fr); }
     .vitrine .tela, .inversa .tela { order: -1; aspect-ratio: 16 / 9; }
     .vitrine .texto, .inversa .texto { padding-inline: var(--margem); }
