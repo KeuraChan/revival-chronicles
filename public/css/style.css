@@ -50,6 +50,11 @@ p { max-width: 52ch; }
 .arte > img:not(.brasao) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .brasao { position: absolute; left: 50%; top: 42%; width: 46%; translate: -50% -50%; transition: scale .5s var(--suave); }
 .criador .arte { background: radial-gradient(circle at 50% 42%, #55202e, #141017 62%); }
+/* Emblema do site de personagens, com as cores de lá. O fundo escuro só o separa dos retratos. */
+.emblema { fill: none; stroke: #b8c0cc; overflow: visible; background: radial-gradient(circle closest-side, #090a0ceb 91%, transparent 92%); }
+.emblema-pessoa { fill: #b8c0cc; stroke: none; }
+.emblema-estrela { fill: #eff3f9; stroke: none; }
+
 .placa { position: absolute; left: 0; bottom: 0; z-index: 1; display: flex; flex-direction: column; gap: 6px; width: 19.8vw; padding: 0 clamp(14px, 1.5vw, 28px) clamp(20px, 2vw, 32px); line-height: 1.35; text-wrap: balance; }
 .placa strong { font: 700 clamp(20px, 1.85vw, 32px)/1.1 var(--titulo); }
 .ir { align-self: flex-start; margin-top: 8px; font-weight: 700; text-decoration: underline; text-decoration-color: var(--vermelho); text-decoration-thickness: 3px; text-underline-offset: 7px; }
@@ -117,7 +122,8 @@ footer p { max-width: none; margin: 0; font-size: 16px; text-wrap: balance; }
     .personagens { grid-column: 1 / -1; height: 220px; } /* a quinta porta ocupa a linha inteira */
     .personagens::after { display: none; }
     .personagens .arte { inset: 0 0 0 auto; width: 50%; translate: none; -webkit-mask: linear-gradient(90deg, transparent, #000 40%); mask: linear-gradient(90deg, transparent, #000 40%); }
-    .personagens .arte > img { object-position: center 25%; }
+    .personagens .arte > img:not(.brasao) { object-position: center 3%; }
+    .personagens .brasao { top: 50%; }
     .vitrine, .inversa { grid-template-columns: minmax(0, 1fr); }
     .vitrine .tela, .inversa .tela { order: -1; aspect-ratio: 16 / 9; }
     .vitrine .texto, .inversa .texto { padding-inline: var(--margem); }
