@@ -50,13 +50,10 @@ p { max-width: 52ch; }
 .arte > img:not(.brasao) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .brasao { position: absolute; left: 50%; top: 42%; width: 46%; translate: -50% -50%; transition: scale .5s var(--suave); }
 .criador .arte { background: radial-gradient(circle at 50% 42%, #55202e, #141017 62%); }
-/* Emblema do site de personagens, com as cores e o movimento de lá. O fundo escuro só o separa dos retratos. */
+/* Emblema do site de personagens, com as cores de lá. O fundo escuro só o separa dos retratos. */
 .emblema { fill: none; stroke: #b8c0cc; overflow: visible; background: radial-gradient(circle closest-side, #090a0ceb 91%, transparent 92%); }
-.emblema-aro { transform-origin: 24px 24px; animation: girar 90s linear infinite; }
 .emblema-lua { fill: #b8c0cc; stroke: none; }
-.emblema-estrela { fill: #eff3f9; stroke: none; transform-origin: 30.5px 21px; animation: cintilar 3.2s ease-in-out infinite; }
-@keyframes girar { to { transform: rotate(360deg); } }
-@keyframes cintilar { 50% { transform: scale(.6); opacity: .5; } }
+.emblema-estrela { fill: #eff3f9; stroke: none; }
 
 .placa { position: absolute; left: 0; bottom: 0; z-index: 1; display: flex; flex-direction: column; gap: 6px; width: 19.8vw; padding: 0 clamp(14px, 1.5vw, 28px) clamp(20px, 2vw, 32px); line-height: 1.35; text-wrap: balance; }
 .placa strong { font: 700 clamp(20px, 1.85vw, 32px)/1.1 var(--titulo); }
@@ -154,5 +151,4 @@ footer p { max-width: none; margin: 0; font-size: 16px; text-wrap: balance; }
 
 @media (prefers-reduced-motion: reduce) {
     .porta, .arte, .brasao, .tela img { transition: none; }
-    .emblema-aro, .emblema-estrela { animation: none; }
 }
